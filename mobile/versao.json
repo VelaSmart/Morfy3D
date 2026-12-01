@@ -1,7 +1,7 @@
 {
   "versao": "1.0.1",
   "versionCode": 35,
-  "url": "https://raw.githubusercontent.com/VelaSmart/Morfy3D/Deckra/mobile/DECKRA-Mobile.apk",
+  "url": "https://raw.githubusercontent.com/Morfy3D/Deckra/main/mobile/DECKRA-Mobile.apk",
   "sha256": "49cd18dc07ca4faf317006fadb6f279afbe293869ed26b004eb98544489ad5a3",
   "tamanho": 2802674,
   "notas": "Tela cheia: a barra de cima (bateria e hora) e os botões de baixo (voltar, início) ficam escondidos; arraste da borda para vê-los por um instante. Inclui tudo do 1.0.0: visual do DECKRA 2.0, abas embaixo com o celular em pé e o Modo DECKRA ao deitar o celular."
