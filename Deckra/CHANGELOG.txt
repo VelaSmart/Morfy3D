@@ -3,6 +3,13 @@ Morfy3D - https://morfy3d.com.br/deckra
 ==========================================================================
 
 
+2.0.1 beta - 01/12/2026
+
+- Arrastar o volume com o mouse ficou bem mais leve: o deslizante não é
+  mais desenhado do zero a cada mudança, e o app não trava mais.
+- Mexer no volume ou no Mutar pelo DECKRA Mobile agora mostra o overlay,
+  igual a quando gira o controle (vale também para os canais extras).
+
 2.0.0 beta - 27/11/2026
 --------------------------------------------------------------------------
 Design novo
