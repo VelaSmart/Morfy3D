@@ -29,9 +29,7 @@ O repositório contém diferentes componentes, com funções e ciclos de publica
 
 - **Catálogo MORFY:** site estático com busca, filtros, galerias e redirecionamento aos anúncios dos produtos.
 - **Aplicativo Android MORFY:** WebView do site oficial, com integração opcional de notificações Firebase.
-- **Página DECKRA:** apresentação dos modelos, software, materiais e histórico de versões.
-- **DECKRA Mobile:** aplicativo Android nativo em Kotlin para controlar o DECKRA APP no computador pela rede local.
-- **DECKRA Bridge:** implementação Windows em .NET 8, com componentes de interface/painel e serviço para comunicação com o aplicativo mobile.
+- **Página DECKRA:** apresentação dos modelos e downloads; fontes e binários ficam em [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra).
 
 ## Acessos
 
@@ -119,7 +117,7 @@ node tools/verify.cjs
 
 A página deckra.html continua no site MORFY 3D. O código-fonte, os manifestos e os binários DECKRA agora têm um repositório próprio: [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra).
 
-As pastas Deckra/, deckra-mobile/ e deckra-bridge/ permanecem neste repositório como cópias de compatibilidade para preservar os downloads, a página e os workflows existentes. Use o repositório dedicado como fonte principal para novas alterações no software.
+O código-fonte, os instaladores, os APKs e os workflows do DECKRA foram removidos deste repositório. A branch legada Deckra mantém apenas os manifestos JSON necessários às versões já instaladas; eles apontam para os binários em [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra). A página de apresentação permanece aqui como parte do site MORFY 3D.
 
 | Componente | Repositório principal | Tecnologia |
 |---|---|---|
@@ -129,7 +127,7 @@ As pastas Deckra/, deckra-mobile/ e deckra-bridge/ permanecem neste repositório
 | Bridge e firmware | [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra) | .NET 8, Arduino C++ |
 | Página de apresentação | Este repositório | HTML, CSS e JavaScript |
 
-A página DECKRA baixa o instalador Windows do repositório dedicado. Os arquivos locais de changelog e manifesto ficam preservados para compatibilidade com a estrutura atual do site.
+A página DECKRA baixa o instalador e carrega o histórico de versões diretamente do repositório dedicado.
 
 **Estado de integração:** a documentação do DECKRA Mobile descreve limitações entre o cliente e a Bridge simples, inclusive o comando set_equalizer ainda não suportado. Consulte o [guia do DECKRA Mobile](https://github.com/Morfy3D/Deckra/blob/main/deckra-mobile/README.md) e o [README do repositório DECKRA](https://github.com/Morfy3D/Deckra#deckra-mobile-e-bridge) antes de compilar ou testar os componentes.
 
@@ -192,7 +190,7 @@ flowchart TD
 Morfy3D/
 ├── .github/
 │   ├── scripts/                    # Notificações de novos produtos
-│   └── workflows/                  # Builds Android e DECKRA
+│   └── workflows/                  # Build Android MORFY e notificações
 ├── assets/
 │   ├── css/styles.css              # Identidade visual e responsividade
 │   ├── fonts/                      # Montserrat, Sora e licenças OFL
@@ -201,11 +199,6 @@ Morfy3D/
 │   ├── js/app.js                   # Busca, filtros, modais e marketplaces
 │   └── models/                     # Modelo 3D usado no site
 ├── app/                            # App Android MORFY WebView
-├── deckra-bridge/                  # Cópia de compatibilidade; fonte principal em Morfy3D/Deckra
-│   ├── dashboard/                  # Painel Windows Forms
-│   └── service/                    # Serviço Windows
-├── deckra-mobile/                  # Cópia de compatibilidade; fonte principal em Morfy3D/Deckra
-├── Deckra/                         # Manifesto legado preservado para compatibilidade
 ├── tools/                          # Prévia e verificação local
 ├── index.html                      # Catálogo MORFY
 ├── deckra.html                     # Página DECKRA
@@ -244,10 +237,9 @@ O site principal é estático e pode ser publicado pelo GitHub Pages. Os arquivo
 | Workflow | Gatilho | Resultado |
 |---|---|---|
 | `android-apk.yml` | Alterações no app Android MORFY ou build manual | APK debug; AAB assinado depende dos secrets de assinatura |
-| deckra-mobile-apk.yml | Alterações nas cópias de compatibilidade ou build manual | Build legado do APK e da Bridge; fonte principal e releases em [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra/actions) |
 | `product-notifications.yml` | Alterações em `assets/js/products.js` | Push de novos produtos, se o Firebase estiver configurado |
 
-Builds e releases são independentes do site estático. Consulte a aba [Actions](https://github.com/VelaSmart/Morfy3D/actions) e [Releases](https://github.com/VelaSmart/Morfy3D/releases).
+Builds e releases MORFY são independentes do site estático. Consulte [Actions](https://github.com/VelaSmart/Morfy3D/actions) e [Releases](https://github.com/VelaSmart/Morfy3D/releases). Os builds DECKRA estão em [Morfy3D/Deckra Actions](https://github.com/Morfy3D/Deckra/actions).
 
 ## Segurança e privacidade
 
