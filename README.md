@@ -40,6 +40,7 @@ O repositório contém diferentes componentes, com funções e ciclos de publica
 | Site oficial | [morfy3d.com.br](https://morfy3d.com.br/) |
 | Catálogo GitHub Pages | [velasmart.github.io/Morfy3D](https://velasmart.github.io/Morfy3D/) |
 | Página DECKRA | [morfy3d.com.br/deckra](https://morfy3d.com.br/deckra) |
+| Repositório DECKRA | [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra) |
 | Política de privacidade | [privacy.html](https://morfy3d.com.br/privacy.html) |
 | Releases | [GitHub Releases](https://github.com/VelaSmart/Morfy3D/releases) |
 
@@ -116,31 +117,23 @@ node tools/verify.cjs
 
 ## DECKRA
 
-A página `deckra.html` apresenta a linha de controladores DECKRA, o software para Windows, informações de modelos, materiais visuais e histórico de versões.
+A página deckra.html continua no site MORFY 3D. O código-fonte, os manifestos e os binários DECKRA agora têm um repositório próprio: [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra).
 
-O manifesto de versão do instalador Windows fica em `Deckra/versao.json`. Atualmente ele informa a versão **2.0.1**, com URL, SHA-256, tamanho do arquivo e notas da versão. O link de download é apresentado pela página DECKRA; atualizações de software são distribuídas pelo arquivo/branch de instalador indicado no manifesto.
+As pastas Deckra/, deckra-mobile/ e deckra-bridge/ permanecem neste repositório como cópias de compatibilidade para preservar os downloads, a página e os workflows existentes. Use o repositório dedicado como fonte principal para novas alterações no software.
 
-### Componentes DECKRA no repositório
-
-| Componente | Tecnologia | Finalidade |
+| Componente | Repositório principal | Tecnologia |
 |---|---|---|
-| Página de apresentação | HTML/CSS/JavaScript | Modelos, software, histórico e downloads |
-| DECKRA Mobile | Kotlin / Android | Aplicativo Android para acesso ao PC por Wi-Fi |
-| DECKRA Bridge | .NET 8 / Windows | Comunicação local entre computador e aplicativo |
-| Painel da Bridge | Windows Forms | Interface gráfica da Bridge |
-| Serviço da Bridge | .NET 8 | Processo Windows para a comunicação |
+| Distribuição Windows 2.0.1 | [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra) | Instalador e manifesto preservados |
+| Novo DECKRA App desktop | [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra) | Tauri, React, TypeScript e Rust; scaffold em desenvolvimento |
+| DECKRA Mobile e APK | [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra) | Kotlin / Android |
+| Bridge e firmware | [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra) | .NET 8, Arduino C++ |
+| Página de apresentação | Este repositório | HTML, CSS e JavaScript |
 
-**Atenção ao estado de integração:** o README do DECKRA Mobile registra que o aplicativo Android espera um protocolo mais completo que a implementação simples da Bridge incluída em `deckra-bridge/Program.cs`. O servidor simples não implementa todos os comandos e o comando `set_equalizer` retorna `NotSupportedException`. Portanto, não trate todas as telas e controles como integração completa já disponível.
+A página DECKRA baixa o instalador Windows do repositório dedicado. Os arquivos locais de changelog e manifesto ficam preservados para compatibilidade com a estrutura atual do site.
 
-### Comunicação DECKRA Mobile ↔ Bridge
+**Estado de integração:** a documentação do DECKRA Mobile descreve limitações entre o cliente e a Bridge simples, inclusive o comando set_equalizer ainda não suportado. Consulte o [guia do DECKRA Mobile](https://github.com/Morfy3D/Deckra/blob/main/deckra-mobile/README.md) e o [README do repositório DECKRA](https://github.com/Morfy3D/Deckra#deckra-mobile-e-bridge) antes de compilar ou testar os componentes.
 
-- Descoberta local por broadcast UDP na porta `37891`, com `DECKRA_DISCOVER_V2`.
-- WebSocket em `ws://IP-DO-PC:37892/`.
-- Pareamento inicial com PIN de seis dígitos exibido no PC.
-- O celular e o PC precisam estar na mesma rede local.
-- A implementação atual usa WebSocket sem TLS. Não exponha as portas à internet; utilize somente uma rede privada confiável.
-
-Leia o [guia DECKRA Mobile](deckra-mobile/README.md) antes de compilar ou testar os componentes.
+A comunicação Mobile ↔ Bridge usa broadcast UDP na porta 37891, WebSocket em ws://IP-DO-PC:37892/ e pareamento inicial por PIN. O WebSocket não usa TLS; mantenha a Bridge em rede privada confiável e não exponha essas portas à internet.
 
 ## Aplicativo Android MORFY
 
@@ -208,11 +201,11 @@ Morfy3D/
 │   ├── js/app.js                   # Busca, filtros, modais e marketplaces
 │   └── models/                     # Modelo 3D usado no site
 ├── app/                            # App Android MORFY WebView
-├── deckra-bridge/                  # Bridge Windows .NET
+├── deckra-bridge/                  # Cópia de compatibilidade; fonte principal em Morfy3D/Deckra
 │   ├── dashboard/                  # Painel Windows Forms
 │   └── service/                    # Serviço Windows
-├── deckra-mobile/                  # App DECKRA Mobile Kotlin
-├── Deckra/                         # Manifestos e instaladores do software DECKRA
+├── deckra-mobile/                  # Cópia de compatibilidade; fonte principal em Morfy3D/Deckra
+├── Deckra/                         # Manifesto legado preservado para compatibilidade
 ├── tools/                          # Prévia e verificação local
 ├── index.html                      # Catálogo MORFY
 ├── deckra.html                     # Página DECKRA
@@ -251,7 +244,7 @@ O site principal é estático e pode ser publicado pelo GitHub Pages. Os arquivo
 | Workflow | Gatilho | Resultado |
 |---|---|---|
 | `android-apk.yml` | Alterações no app Android MORFY ou build manual | APK debug; AAB assinado depende dos secrets de assinatura |
-| `deckra-mobile-apk.yml` | Alterações em DECKRA Mobile/Bridge ou build manual | APK DECKRA Mobile e ZIP Windows da Bridge |
+| deckra-mobile-apk.yml | Alterações nas cópias de compatibilidade ou build manual | Build legado do APK e da Bridge; fonte principal e releases em [Morfy3D/Deckra](https://github.com/Morfy3D/Deckra/actions) |
 | `product-notifications.yml` | Alterações em `assets/js/products.js` | Push de novos produtos, se o Firebase estiver configurado |
 
 Builds e releases são independentes do site estático. Consulte a aba [Actions](https://github.com/VelaSmart/Morfy3D/actions) e [Releases](https://github.com/VelaSmart/Morfy3D/releases).
