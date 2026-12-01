@@ -1,7 +1,7 @@
 {
-  "versao": "2.0.0",
+  "versao": "2.0.1",
   "url": "https://raw.githubusercontent.com/VelaSmart/Morfy3D/Deckra/instalador/DECKRA-Setup.exe",
-  "sha256": "6198a4da7f9a7be74bdef1742fce931d1338b0bab6257098b2f8512a8e88c109",
-  "tamanho": 31696641,
-  "notas": "DECKRA 2.0: design novo! Fonte Inter, botões em pílula com degradê roxo, brilho neon nos botões e no que está em destaque, menu lateral renovado com realce ao passar o mouse, transição sutil entre abas e janelinhas arredondadas. As funções continuam as mesmas."
+  "sha256": "0c18e30e7660515357958761f7a9f7fb5dcc2c41f66c6beea77d0fc42c86e7d0",
+  "tamanho": 31698622,
+  "notas": "DECKRA 2.0.1: arrastar o volume com o mouse ficou bem mais leve (o app não trava mais), e mexer no volume ou no Mutar pelo DECKRA Mobile agora mostra o overlay, igual ao controle."
 }
